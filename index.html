@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroDrop — Cloud Webhook Gateway & Local Tunnel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <span class="logo-icon">⚡</span>
+        <span>Zero<span class="accent">Drop</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#problem">Why ZeroDrop?</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#modules">Core Modules</a>
+      </nav>
+      <a href="#modules" class="nav-badge">FYP Proposal Concept</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="pill-badge">
+          <span class="pulse-dot"></span>
+          <span>Final Year Project • Distributed Systems & DevTools</span>
+        </div>
+        <h1 class="hero-title">
+          Never Lose a Single <span class="gradient-text">Webhook Event</span> Again.
+        </h1>
+        <p class="hero-subtitle">
+          Modern apps rely on real-time notifications (webhooks) from <strong>Stripe, GitHub, and WhatsApp</strong>. If your server crashes or you're testing on <code>localhost</code>, those events get lost. <strong>ZeroDrop</strong> acts as a smart safety shield that captures, tunnels, auto-retries, and lets you replay any event in 1 tap.
+        </p>
+        <div class="hero-actions">
+          <a href="#how-it-works" class="btn-primary">Explore How It Works ↓</a>
+          <a href="#modules" class="btn-secondary">View Core Modules</a>
+        </div>
+      </div>
+
+      <!-- Visual Live Gateway Card -->
+      <div class="hero-visual">
+        <div class="terminal-window">
+          <div class="terminal-header">
+            <div class="dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <span class="terminal-title">zerodrop-gateway — live stream</span>
+          </div>
+          <div class="terminal-body">
+            <div class="cmd-line">
+              <span class="prompt">$</span> zerodrop tunnel --port 3000
+            </div>
+            <div class="cmd-out success">✔ Tunnel Active: https://in.zerodrop.dev → localhost:3000</div>
+            <div class="divider"></div>
+            <div class="event-list">
+              <div class="event-row">
+                <span class="provider">Stripe</span>
+                <span class="event-name">payment.succeeded</span>
+                <span class="badge ok">200 OK</span>
+              </div>
+              <div class="event-row highlight-fail">
+                <span class="provider">Stripe</span>
+                <span class="event-name">invoice.paid</span>
+                <span class="badge fail">500 Server Down</span>
+              </div>
+              <div class="event-row">
+                <span class="provider">ZeroDrop</span>
+                <span class="event-name">Auto-Retry & Mobile Alert Sent</span>
+                <span class="badge retry">QUEUED ↻</span>
+              </div>
+              <div class="event-row">
+                <span class="provider">GitHub</span>
+                <span class="event-name">repository.push</span>
+                <span class="badge ok">200 OK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simple Explanation: What is a Webhook? -->
+  <section class="section alt-bg">
+    <div class="container">
+      <div class="analogy-banner">
+        <div class="analogy-tag">💡 In Simple Words</div>
+        <h2>What Problem Are We Solving?</h2>
+        <p>
+          Think of a <strong>Webhook</strong> like a bank SMS alert: when someone pays you on Stripe or sends a WhatsApp message, Stripe immediately sends a JSON message to your backend server. <strong>The catch?</strong> If your server is restarting, overloaded, or running locally on your laptop, that message vanishes forever—meaning a customer pays, but their order never updates.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem vs Solution Cards -->
+  <section id="problem" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">The Gap</span>
+        <h2 class="section-title">Without ZeroDrop vs. With ZeroDrop</h2>
+        <p class="section-desc">Why developers and startups globally need a dedicated webhook safety layer.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-problem">
+          <div class="card-header-badge red-badge">✕ Without ZeroDrop</div>
+          <h3>Fragile & Blind Integrations</h3>
+          <ul class="check-list cross">
+            <li><strong>Lost Revenue:</strong> Server downtime means missed payment & order webhooks.</li>
+            <li><strong>Local Testing Pain:</strong> Third-party APIs cannot send webhooks directly to <code>localhost</code>.</li>
+            <li><strong>Zero Visibility:</strong> Hard to inspect exact JSON headers and payloads when errors happen.</li>
+            <li><strong>Slow Recovery:</strong> Developers have to open a laptop to debug and manually re-trigger failed events.</li>
+          </ul>
+        </div>
+
+        <div class="card card-solution">
+          <div class="card-header-badge green-badge">✓ With ZeroDrop</div>
+          <h3>Fail-Safe & Developer Friendly</h3>
+          <ul class="check-list check">
+            <li><strong>Zero Data Loss:</strong> Every incoming webhook is saved in PostgreSQL before forwarding.</li>
+            <li><strong>Instant Local Tunnel:</strong> Forward live webhooks straight to your laptop via WebSockets.</li>
+            <li><strong>Smart Auto-Retry:</strong> Exponential backoff safely retries failed deliveries without crashing servers.</li>
+            <li><strong>Mobile 1-Tap Replay:</strong> Get push alerts on your phone and replay failed events anywhere.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works (4-Step Flow) -->
+  <section id="how-it-works" class="section alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Architecture Flow</span>
+        <h2 class="section-title">How ZeroDrop Works in 4 Steps</h2>
+        <p class="section-desc">A complete end-to-end pipeline sitting between external APIs and your backend.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card step-card">
+          <div class="step-num">01</div>
+          <h3>Ingest & Verify</h3>
+          <p>Stripe, GitHub, or WhatsApp sends the webhook to your ZeroDrop URL. Our Node.js proxy verifies security signatures and logs the raw JSON.</p>
+        </div>
+
+        <div class="card step-card">
+          <div class="step-num">02</div>
+          <h3>Route or Tunnel</h3>
+          <p>ZeroDrop forwards the event to your live production server—or streams it through a secure WebSocket tunnel straight to your local laptop.</p>
+        </div>
+
+        <div class="card step-card">
+          <div class="step-num">03</div>
+          <h3>Queue & Auto-Retry</h3>
+          <p>If your server returns a <code>500 Error</code> or is offline, ZeroDrop holds the event in a retry queue and re-sends it safely with smart delays.</p>
+        </div>
+
+        <div class="card step-card">
+          <div class="step-num">04</div>
+          <h3>Alert & 1-Tap Replay</h3>
+          <p>Critical failures trigger an instant alert on the React Native mobile app. Once fixed, tap <strong>Replay</strong> from your phone or web dashboard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core System Modules -->
+  <section id="modules" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">System Components</span>
+        <h2 class="section-title">4 Core Modules We Will Build</h2>
+        <p class="section-desc">Combines Backend Engineering, Web Development, Networking, and Mobile App Development.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card module-card">
+          <div class="module-icon">🛡️</div>
+          <h3>1. Cloud Gateway & Security Engine</h3>
+          <p>High-speed HTTP reverse proxy that receives webhooks from any provider, blocks SSRF attacks, checks HMAC signatures, and stores immutable logs.</p>
+          <div class="tech-tags">
+            <span class="tag">Node.js</span>
+            <span class="tag">Express</span>
+            <span class="tag">PostgreSQL</span>
+          </div>
+        </div>
+
+        <div class="card module-card">
+          <div class="module-icon">🔌</div>
+          <h3>2. Retry Queue & Localhost CLI Tunnel</h3>
+          <p>Fault-tolerant background worker with exponential backoff & circuit breaker, paired with a CLI tool that maps public URLs to <code>localhost</code>.</p>
+          <div class="tech-tags">
+            <span class="tag">WebSockets</span>
+            <span class="tag">Redis / Cron</span>
+            <span class="tag">Node CLI</span>
+          </div>
+        </div>
+
+        <div class="card module-card">
+          <div class="module-icon">📊</div>
+          <h3>3. Web Inspector & Analytics Dashboard</h3>
+          <p>Real-time developer portal to search webhook logs, inspect formatted JSON payloads & headers, view latency stats, and trigger manual replays.</p>
+          <div class="tech-tags">
+            <span class="tag">React / Next.js</span>
+            <span class="tag">REST API</span>
+            <span class="tag">Tailwind / CSS</span>
+          </div>
+        </div>
+
+        <div class="card module-card">
+          <div class="module-icon">📱</div>
+          <h3>4. Mobile On-Call Alert & Replay App</h3>
+          <p>Cross-platform mobile companion that notifies developers when critical webhooks fail and lets them inspect errors and trigger 1-Tap Replay on the go.</p>
+          <div class="tech-tags">
+            <span class="tag">React Native</span>
+            <span class="tag">Push Notifications</span>
+            <span class="tag">Idempotency</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <span class="logo-icon">⚡</span>
+        <strong>ZeroDrop</strong> — Fault-Tolerant Cloud Webhook Gateway
+      </div>
+      <p class="footer-note">BS Computer Science • Final Year Project Concept Pitch</p>
+    </div>
+  </footer>
+
+</body>
+</html>

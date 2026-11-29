@@ -11,19 +11,27 @@
 </head>
 <body>
 
-  <!-- Navbar -->
+  <!-- Responsive Navbar (Pure HTML + CSS Toggle) -->
   <header class="navbar">
     <div class="container nav-container">
       <a href="#" class="logo">
         <span class="logo-icon">⚡</span>
         <span>Zero<span class="accent">Drop</span></span>
       </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" />
+      <label for="nav-toggle" class="nav-toggle-label">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
       <nav class="nav-links">
         <a href="#problem">Why ZeroDrop?</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#modules">Core Modules</a>
+        <a href="#modules" class="nav-badge">FYP Proposal Concept</a>
       </nav>
-      <a href="#modules" class="nav-badge">FYP Proposal Concept</a>
     </div>
   </header>
 
@@ -93,7 +101,7 @@
     </div>
   </section>
 
-  <!-- Simple Explanation: What is a Webhook? -->
+  <!-- Simple Explanation -->
   <section class="section alt-bg">
     <div class="container">
       <div class="analogy-banner">

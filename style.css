@@ -94,7 +94,7 @@ code {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
 }
 
 .nav-links a {
@@ -497,6 +497,76 @@ code {
   font-size: clamp(0.95rem, 1.5vw, 1.03rem);
 }
 
+/* ===== Project Domain Section ===== */
+.domain-primary-card {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(19, 30, 54, 0.96));
+  border: 1px solid var(--border-glow);
+  border-left: 4px solid var(--cyan);
+  border-radius: 14px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.domain-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cyan);
+  margin-bottom: 8px;
+}
+
+.domain-meta h3 {
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.domain-sub-pill {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: #93c5fd;
+}
+
+.domain-meta p {
+  color: var(--text-secondary);
+  font-size: 0.97rem;
+  max-width: 860px;
+}
+
+.domain-card h4 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.domain-chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--cyan);
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  padding: 3px 9px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
 /* ===== Cards ===== */
 .card {
   background: var(--bg-card);
@@ -677,12 +747,10 @@ code {
     margin-top: 4px;
   }
 
-  /* Open menu when checkbox is checked */
   .nav-toggle:checked ~ .nav-links {
     display: flex;
   }
 
-  /* Animate hamburger to X */
   .nav-toggle:checked + .nav-toggle-label span:nth-child(1) {
     transform: translateY(7px) rotate(45deg);
   }
@@ -706,6 +774,10 @@ code {
 
   .hero {
     padding: 56px 0 68px;
+  }
+
+  .domain-primary-card {
+    padding: 22px 20px;
   }
 }
 
